@@ -12,7 +12,7 @@ Paper template:
 - **Xiaorui Liu**, Jeffrey Tao, Harrison Goldstein, Benjamin C. Pierce, Andrew Head
 - *To appear at SIGCSE 2027* (Experience Report/Tools track)
 
-### Data-Oriented Debugging Across Place and Time
+### [Data-Oriented Debugging Across Place and Time](https://dl.acm.org/doi/10.1145/3830398.3830600)
 - Jeffrey Tao, **Xiaorui Liu**, Ryan Marcus, Andrew Head
 - *UIST 2026*
 
