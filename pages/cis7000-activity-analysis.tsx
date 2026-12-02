@@ -173,7 +173,7 @@ export default function Cis7000ActivityAnalysis() {
         <meta name="robots" content="noindex" />
       </Head>
       <div className="px-8 md:px-16 pt-4 pb-8">
-        <h1 className={`${headingClass} text-[32px]`}>Activity for CIS7000: Results</h1>
+        <h1 className={`${headingClass} text-[32px]`}>CIS7000 Activity Results</h1>
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <label className={`${buttonBase} bg-navy text-white cursor-pointer`}>
