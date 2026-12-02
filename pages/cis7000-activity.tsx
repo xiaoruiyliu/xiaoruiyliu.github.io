@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Head from "next/head";
 import Layout from "../components/layout";
 import { instrumentSans } from "../lib/fonts";
+import Lightbox from "../components/lightbox";
 
 // Google Apps Script web app that appends each submission to a Google Sheet.
 // The script (not this page) maps the A-D labels to each chart's identity, so
@@ -342,27 +343,9 @@ function SortStage({
         </div>
       </div>
 
-      {zoomed && <Lightbox src={`${dir}/${zoomed.toLowerCase()}.png`} label={zoomed} onClose={() => setZoomed(null)} />}
-    </div>
-  );
-}
-
-function Lightbox({ src, label, onClose }: { src: string; label: Label; onClose: () => void }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  return (
-    <div
-      className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 cursor-zoom-out"
-      onClick={onClose}
-      role="dialog"
-      aria-label={`Visualization ${label}, enlarged`}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={`Visualization ${label}`} className="max-w-full max-h-full border-2 border-black bg-white" />
+      {zoomed && (
+        <Lightbox src={`${dir}/${zoomed.toLowerCase()}.png`} alt={`Visualization ${zoomed}`} onClose={() => setZoomed(null)} />
+      )}
     </div>
   );
 }
