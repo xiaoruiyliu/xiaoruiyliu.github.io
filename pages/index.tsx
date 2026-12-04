@@ -10,12 +10,13 @@ import Markdown from "../components/markdown";
 type Props = {
   bio: string;
   publications: string;
+  workshops: string;
   talks: string;
   teaching: string;
   lore: string;
 };
 
-export default function Index({ bio, publications, talks, teaching, lore }: Props) {
+export default function Index({ bio, publications, workshops, talks, teaching, lore }: Props) {
   return (
     <>
       <Layout>
@@ -23,8 +24,11 @@ export default function Index({ bio, publications, talks, teaching, lore }: Prop
           <title>{SITE_NAME}</title>
         </Head>
         <Intro bio={bio} />
-        <Section title="Publications" note="* denotes equal contribution">
+        <Section title="Publications">
           <Markdown>{publications}</Markdown>
+        </Section>
+        <Section title="Workshops" note="* denotes equal contribution">
+          <Markdown>{workshops}</Markdown>
         </Section>
         <Section title="Talks">
           <Markdown>{talks}</Markdown>
@@ -46,6 +50,7 @@ export const getStaticProps = async () => {
     props: {
       bio: getContent("bio"),
       publications: getContent("publications"),
+      workshops: getContent("workshops"),
       talks: getContent("talks"),
       teaching: getContent("teaching"),
       lore: getContent("lore"),

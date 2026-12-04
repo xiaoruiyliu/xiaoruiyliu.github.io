@@ -21,9 +21,3 @@ Paper template:
 - *UIST 2025* \[[pdf](/assets/kanosue_UIST_2025.pdf)\]
 
 > An earlier version of this work appeared at *PLATEAU 2025*.
-
-#### Workshops
-
-### [Making Natural Language Programming Harder](https://kilthub.cmu.edu/articles/conference_contribution/Making_Natural_Language_Programming_Harder/31821217)
-- Vivian Hsinyueh Chan,* **Xiaorui Liu**,* Sarah E. Chasins
-- *PLATEAU 2026* \[[pdf](/assets/chan_PLATEAU_2026.pdf)\]
