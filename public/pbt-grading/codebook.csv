@@ -1,0 +1,36 @@
+section,category,code,name,definition,applies_to,example_id,example_description
+category,DIFF,DIFF,Differential,"Converts the queue to a list before the call, runs a list version of the operation on it (`List.rev`, `List.filter`, a helper like `list_truncate`), and checks that `to_list` after the call equals that list.",main category (Differential > Round trip > Metamorphic > Postcondition > Validity),,
+subcode,DIFF,model,List model,Compared on every input.,Differential,P023,truncate returns the correct truncate result
+subcode,DIFF,model-cond,"List model, guarded",Only compared when some condition holds; other inputs just return true.,Differential,P017,truncating a queue is the same as converting to list and truncating list
+category,RT,RT,Round trip,"Does an operation and then undoes it (insert then remove, `enq x` then `delete x`, reverse twice), then checks the whole queue against the original. Ifit only checks part of the result (the removed value, the head, the length), I considered it a Postcondition with the Round-trip shape flag.",main category (Differential > Round trip > Metamorphic > Postcondition > Validity),,
+subcode,RT,full,Insert then remove,Add then undo it.,Round trip,P097,delete: deleting all elements
+subcode,RT,reverse-order,Remove then put back,Remove then insert the removed element again.,Round trip,P140,remove_head followed by insert_head of the removed element restores deque contents
+subcode,RT,involution,Reverse twice,`reverse` twice gives the original.,Round trip,P279,reverse twice is identical with original
+category,META,META,Metamorphic,"Compares data structures from different sequences of operations (e.g., once vs twice, A vs A-then-B, or two sequences that should agree). If it strings operations together but only checks part of the result, I coded it as a Postcondition with the Several ops flag. (similar to the Round-trip shape flag)",main category (Differential > Round trip > Metamorphic > Postcondition > Validity),,
+subcode,META,idempotence,Idempotence,Doing it twice = doing it once.,Metamorphic,P031,truncate applied twice is same as applied once
+subcode,META,composition,One op makes another a no-op,"After `delete x`, `truncate x` changes nothing.",Metamorphic,P014,"after delete, truncate returns same list"
+subcode,META,equivalence,Equivalent sequences,`delete_first x` = `delete_last x` when x appears once.,Metamorphic,P182,"delete_last if x present at tail, delete_last x d same as remove_tail x d"
+subcode,META,conjugation,Mirrored through reverse,`reverse; delete_first x; reverse` = `delete_last x`.,Metamorphic,P155,reverse: remove_head then reverse = reverse then remove_tail
+category,POST,POST,Postcondition,"Checks an aspect of the result (e.g., length, whether x is in it, the value returned, the head or tail, etc.)",main category (Differential > Round trip > Metamorphic > Postcondition > Validity),,
+subcode,POST,length,Length,"Exact (one shorter, same length) or a bound (never longer).",Postcondition,P008,truncate never increases length
+subcode,POST,value,Returned value,What `remove_head`/`remove_tail` returns.,Postcondition,P121,remove_head return head values
+subcode,POST,membership,Membership,Is x in the queue afterwards (`contains x q`).,Postcondition,P010,truncate then delete removes the truncated value
+subcode,POST,ends,Head or tail,What is at the front or back afterwards.,Postcondition,P001,"enq and then truncate, element is at last space"
+subcode,POST,count,Count,How many copies of x are left.,Postcondition,P029,"truncate if q contains x, exactly one x in q after truncate x q"
+subcode,POST,prefix,Prefix,The result is a prefix (or subsequence) of the original.,Postcondition,P027,truncate new q is a prefix of the old q
+subcode,POST,order,Order,The other elements stay in the same order.,Postcondition,P088,delete relative order of undeleted elements remains same
+subcode,POST,frame,Rest untouched,The part that shouldn't change didn't (`remove_head` leaves the tail alone).,Postcondition,P070,delete delete does not remove other values
+subcode,POST,unchanged,No-op when x is absent,"If x isn't there, nothing changes.",Postcondition,P011,truncate returns same list if no element present
+subcode,POST,edge,Empty input,"Empty stays empty, or removing from empty raises.",Postcondition,P089,delete empty list remains empty after deletion
+subcode,POST,constructed,Exact result on a hand-built input,"Builds a specific queue (`from_list [1; 2]`, a singleton) and checks the exact answer.",Postcondition,P004,truncating at the head results in length 1
+category,VAL,VAL,Validity,The only check is `valid q` (or `valid d`) after the operation.,main category (Differential > Round trip > Metamorphic > Postcondition > Validity),,
+also_contains,,,Also contains,"Counts any other categories the property checks. E.g. a list-model check that also asserts `not (contains x q)` is Differential, also Postcondition.",categories ranked below the main one,,
+flag (structure),,r,"Round-trip shape, partial check","Do/undo (e.g. insert x, remove x) but only checks part of the result.",Postcondition/Validity,,
+flag (structure),,m,"Several ops, partial check",Chains operations like a metamorphic test but only checks part of the result.,Postcondition,,
+flag (extra checks),,v,Also checks `valid`,`valid` on top of the main check.,not Validity,,
+flag (extra checks),,x,Expects an exception on empty,Checks that removing from an empty deque raises.,any,,
+flag (input),,k,Hand-built or fixed input,"Uses `create ()`, `from_list [...]`, or a constant x.",any,,
+flag (input),,e,Inserts x first,`enq x` / `insert_head x` before the operation so x is there.,any,,
+precondition (with the input flags),POST,none,None,Every input is checked using the same postcondition.,Postcondition only,,
+precondition (with the input flags),POST,guarded,Guarded,"Some inputs just return true: `is_empty d || ...`, `if length d <= 1 then true else ...`.",Postcondition only,,
+precondition (with the input flags),POST,case_split,Case split,"Checks something different in each case (e.g., `if contains x q then shorter else unchanged`).",Postcondition only,,
