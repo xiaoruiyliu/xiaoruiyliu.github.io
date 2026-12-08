@@ -36,7 +36,8 @@ header .spacer { flex: 1; }
 .btn:disabled { opacity: .45; cursor: default; }
 #saved { font-size: 12px; color: var(--muted); min-width: 60px; }
 
-main { display: grid; grid-template-columns: 150px minmax(0, 1fr) 420px; height: calc(100vh - 39px); }
+/* The code column stops at the width of the longest property (~78 chars), so the coding panel sits right beside the code instead of at the far edge */
+main { display: grid; grid-template-columns: 150px minmax(0, 680px) minmax(420px, 1fr); height: calc(100vh - 39px); }
 nav#list { border-right: 1px solid var(--line); overflow-y: auto; background: var(--panel); }
 nav#list button { display: flex; width: 100%; gap: 6px; align-items: center; padding: 2px 8px; border: 0; background: none; text-align: left; cursor: pointer; font-size: 12px; }
 nav#list button:hover { background: var(--accent-soft); }
@@ -58,6 +59,7 @@ pre.code { background: var(--code-bg); border: 1px solid var(--line); border-rad
 .navrow { display: flex; gap: 6px; margin-top: 8px; }
 
 aside#coding { border-left: 1px solid var(--line); overflow-y: auto; background: var(--panel); padding: 8px 12px 24px; }
+aside#coding > * { max-width: 560px; }
 .step { margin-bottom: 10px; }
 .step h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink2); margin: 0 0 4px; display: flex; gap: 8px; align-items: baseline; }
 .step h2 .num { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--line); color: var(--ink); font-size: 11px; letter-spacing: 0; }
